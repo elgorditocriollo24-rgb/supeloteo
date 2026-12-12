@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Su Peloteo · Descarga la app para Android</title>
+<meta name="description" content="¿Juegas hoy? Encuentra partidos cerca de ti donde falta gente, arma tu equipo y sigue la Zona Caliente del fútbol. Gratis para Android.">
+<meta property="og:title" content="Su Peloteo · ¿Juegas hoy?">
+<meta property="og:description" content="Encuentra la pichanga que te falta, a la vuelta de tu casa. Descárgala gratis para Android.">
+<meta property="og:image" content="https://elgorditocriollo24-rgb.github.io/supeloteo/img/portada.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#06170d">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--fondo:#06170d;--panel:#0d2416;--borde:#1d3d29;--verde:#18a957;--amarillo:#f5c518;--texto:#f1f7f3;--gris:#9fb5a8;--naranja:#ff7a1a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Poppins,system-ui,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  /* hero */
+  header{position:relative;overflow:hidden;padding:28px 0 56px;background:
+    radial-gradient(ellipse 80% 60% at 70% 0%,rgba(24,169,87,.35),transparent 70%),
+    radial-gradient(ellipse 60% 50% at 0% 100%,rgba(245,197,24,.12),transparent 70%)}
+  header:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 80px,transparent 80px 160px);pointer-events:none}
+  .top{display:flex;align-items:center;gap:12px;position:relative}
+  .top img{width:44px;height:44px;border-radius:12px}
+  .marca{font:400 26px Anton,Impact,sans-serif;letter-spacing:1px}
+  .marca span{color:var(--amarillo)}
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;margin-top:40px;position:relative}
+  .pill{display:inline-flex;gap:8px;align-items:center;background:rgba(255,122,26,.15);border:1px solid rgba(255,122,26,.5);color:#ffc8a0;font-weight:800;font-size:13px;padding:6px 14px;border-radius:30px;letter-spacing:.5px}
+  h1{font:400 clamp(48px,8vw,88px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:16px 0 14px;letter-spacing:1px}
+  h1 em{font-style:normal;color:var(--amarillo)}
+  .lead{font-size:clamp(17px,2.2vw,20px);color:#d3e3d9;max-width:520px}
+  .cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;gap:12px;background:var(--amarillo);color:#111;text-decoration:none;font-weight:800;font-size:19px;padding:18px 28px;border-radius:18px;box-shadow:0 12px 30px rgba(245,197,24,.28);transition:transform .15s}
+  .btn:active{transform:scale(.97)}
+  .btn svg{width:26px;height:26px}
+  .btn small{display:block;font-weight:600;font-size:12px;opacity:.75}
+  .meta{color:var(--gris);font-size:13px}
+  .fonos{display:flex;gap:14px;justify-content:center}
+  .fonos img{width:46%;max-width:230px;border-radius:30px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+  .fonos img:first-child{transform:rotate(-5deg) translateY(16px)}
+  .fonos img:last-child{transform:rotate(5deg)}
+  /* secciones */
+  section{padding:56px 0}
+  h2{font:400 clamp(32px,5vw,46px)/1.05 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+  h2 em{font-style:normal;color:var(--amarillo)}
+  .sub{color:var(--gris);margin-bottom:28px;max-width:620px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--panel);border:1px solid var(--borde);border-radius:22px;padding:22px}
+  .card .ico{font-size:34px}
+  .card h3{font-size:19px;margin:8px 0 4px}
+  .card p{color:var(--gris);font-size:15px}
+  .card.zona{border-color:var(--naranja);background:linear-gradient(160deg,#2b0d06,#0d2416 70%)}
+  .pasos{counter-reset:p;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .paso{background:var(--panel);border:1px solid var(--borde);border-radius:22px;padding:22px;position:relative}
+  .paso:before{counter-increment:p;content:counter(p);position:absolute;top:-16px;left:20px;width:40px;height:40px;border-radius:50%;background:var(--amarillo);color:#111;font:400 22px Anton;display:grid;place-items:center}
+  .paso h3{margin:14px 0 4px;font-size:18px}
+  .paso p{color:var(--gris);font-size:15px}
+  .galeria{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+  .galeria figure{flex:0 0 200px;scroll-snap-align:start}
+  .galeria img{width:200px;border-radius:24px;display:block}
+  .galeria figcaption{text-align:center;color:var(--gris);font-size:13px;margin-top:8px}
+  .nota{font-size:12px;color:var(--gris);margin-top:6px}
+  .qr{display:flex;gap:24px;align-items:center;background:var(--panel);border:1px solid var(--borde);border-radius:22px;padding:22px}
+  .qr img{width:150px;height:150px;border-radius:12px;background:#fff}
+  details{background:var(--panel);border:1px solid var(--borde);border-radius:18px;padding:18px 20px;margin-bottom:10px}
+  summary{font-weight:800;cursor:pointer;font-size:16px}
+  details p{color:var(--gris);margin-top:8px;font-size:15px}
+  .final{text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(24,169,87,.3),transparent 70%)}
+  footer{border-top:1px solid var(--borde);padding:28px 0 40px;color:var(--gris);font-size:13px;text-align:center}
+  .fijo{display:none}
+  @media (max-width:820px){
+    .hero{grid-template-columns:1fr;gap:30px;margin-top:26px}
+    .grid,.pasos{grid-template-columns:1fr}
+    .pasos{gap:28px}
+    .qr{display:none}
+    .fijo{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:9;justify-content:center}
+    .fijo .btn{width:100%;justify-content:center;padding:15px}
+    footer{padding-bottom:100px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top"><img src="img/icono.png" alt="Logo de Su Peloteo"><div class="marca">SU <span>PELOTEO</span></div></div>
+    <div class="hero">
+      <div>
+        <span class="pill">🔥 NUEVO · GRATIS PARA ANDROID</span>
+        <h1>¿Juegas <em>hoy?</em></h1>
+        <p class="lead">Encuentra la pichanga donde falta gente, a la vuelta de tu casa. Elige la hora, mira el mapa y únete. Sin rogarle a nadie del grupo.</p>
+        <div class="cta">
+          <a class="btn" href="https://github.com/elgorditocriollo24-rgb/supeloteo/releases/latest/download/SuPeloteo.apk" download>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1ZM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/></svg>
+            <span>Descargar para Android<small>Archivo APK · gratis</small></span>
+          </a>
+          <div class="meta">Versión de prueba · Android 7 o superior<br><a href="#instalar">¿Cómo se instala? ↓</a></div>
+        </div>
+      </div>
+      <div class="fonos">
+        <img src="img/pant1.jpg" alt="Lista de partidos donde faltan jugadores">
+        <img src="img/pant3.jpg" alt="Mapa con partidos cerca de ti">
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Todo tu fútbol <em>en una app</em></h2>
+    <p class="sub">Pensada para Lima y para el que siempre quiere jugar.</p>
+    <div class="grid">
+      <div class="card"><div class="ico">⏰</div><h3>Partidos por hora</h3><p>Pones "7:00 p. m." y ves los partidos donde faltan 1, 2 o 3 jugadores.</p></div>
+      <div class="card"><div class="ico">🗺️</div><h3>Mapa de pichangas</h3><p>Pines de colores: dónde falta gente, dónde está casi lleno y canchas cerca.</p></div>
+      <div class="card"><div class="ico">⚔️</div><h3>Retos equipo vs equipo</h3><p>Lanza un reto a otro equipo del barrio y suben juntos en el ranking.</p></div>
+      <div class="card"><div class="ico">🛡️</div><h3>Tu jugador y tu equipo</h3><p>Arma tu carta con camiseta y número, y crea el equipo con tus patas.</p></div>
+      <div class="card zona"><div class="ico">🔥</div><h3>Zona Caliente</h3><p>Noticias, goles de la fecha, tops, análisis y la encuesta del barrio. Se actualiza cada 3 días.</p></div>
+      <div class="card"><div class="ico">🎟️</div><h3>Entradas y sorteos</h3><p>Acceso directo a la venta oficial de entradas para los partidazos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Así se <em>ve</em></h2>
+    <div class="galeria">
+      <figure><img src="img/pant1.jpg" alt="Lista de partidos" loading="lazy"><figcaption>Partidos de hoy</figcaption></figure>
+      <figure><img src="img/pant3.jpg" alt="Mapa de partidos" loading="lazy"><figcaption>Mapa cerca de ti</figcaption></figure>
+      <figure><img src="img/pant2.jpg" alt="Reserva de cupo" loading="lazy"><figcaption>Reserva tu cupo</figcaption></figure>
+      <figure><img src="img/pant4.jpg" alt="Retos entre equipos" loading="lazy"><figcaption>Retos</figcaption></figure>
+      <figure><img src="img/pant5.jpg" alt="Carta de jugador" loading="lazy"><figcaption>Tu jugador</figcaption></figure>
+    </div>
+    <p class="nota">Imágenes ilustrativas con datos de ejemplo.</p>
+  </div>
+</section>
+
+<section id="instalar">
+  <div class="wrap">
+    <h2>Instálala en <em>3 pasos</em></h2>
+    <p class="sub">Como todavía no está en Play Store, se instala con el archivo. Es normal que Android te pregunte.</p>
+    <div class="pasos">
+      <div class="paso"><h3>Descarga</h3><p>Toca "Descargar para Android" desde tu celular. Si Chrome pregunta, elige "Descargar de todos modos".</p></div>
+      <div class="paso"><h3>Permite instalar</h3><p>Abre el archivo SuPeloteo.apk. Si sale "Por tu seguridad…", toca Configuración y activa "Permitir de esta fuente".</p></div>
+      <div class="paso"><h3>Instala y juega</h3><p>Toca Instalar y abre Su Peloteo. Las mejoras te llegan solas, sin volver a descargar.</p></div>
+    </div>
+    <div class="qr" style="margin-top:22px">
+      <img src="img/qr.png" alt="Código QR para abrir esta página en el celular">
+      <div><h3 style="font-size:20px">¿Estás en la compu?</h3><p class="sub" style="margin:4px 0 0">Escanea el código con la cámara de tu celular Android y descárgala desde ahí.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Preguntas <em>frecuentes</em></h2>
+    <details><summary>¿Cuánto cuesta?</summary><p>Descargar y usar la app es gratis. Más adelante, reservar un cupo en un partido costará S/ 3, para que quien se apunta de verdad llegue.</p></details>
+    <details><summary>¿Por qué no está en Play Store?</summary><p>Estamos en etapa de prueba con los primeros jugadores. Cuando salga en Play Store te avisaremos dentro de la app.</p></details>
+    <details><summary>¿Es seguro instalarla?</summary><p>Sí. Descárgala solo desde esta página. La app no pide tu DNI ni datos bancarios, y tu ubicación exacta se usa solo para mostrarte partidos cerca.</p></details>
+    <details><summary>¿Funciona en iPhone?</summary><p>Por ahora solo en Android. La versión para iPhone viene después.</p></details>
+    <details><summary>¿Cómo la actualizo?</summary><p>Casi todas las mejoras llegan solas al abrir la app. Si algún día hace falta una versión nueva, la app te lo dirá.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Tu pichanga, <em>a tu hora</em></h2>
+    <p class="sub" style="margin:0 auto 24px">Bájala, comparte el link con tu grupo y que ruede la pelota.</p>
+    <a class="btn" href="https://github.com/elgorditocriollo24-rgb/supeloteo/releases/latest/download/SuPeloteo.apk" download>⬇️ Descargar gratis</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Su Peloteo · Lima, Perú · Hecho para el fútbol de barrio.<br>Android es una marca de Google LLC.</div>
+</footer>
+
+<div class="fijo"><a class="btn" href="https://github.com/elgorditocriollo24-rgb/supeloteo/releases/latest/download/SuPeloteo.apk" download>⬇️ Descargar para Android</a></div>
+</body>
+</html>
